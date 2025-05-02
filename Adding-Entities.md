@@ -29,9 +29,9 @@ The method receives the `YnabUnlinkedContext` object that contains the following
 @dataclass
 class YnabUnlinkedContext[T]:
     config: Config
+    extras: T
     show: bool = False
     reconcile: bool = False
-    extras: T | None = None
 ```
 
 - `config`: the current YNAB Unlinked configuration
