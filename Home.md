@@ -3,6 +3,17 @@ YNAB Unlinked is a tool that allows YNAB users to publish transactions to their 
 
 Other tools allowing doing this but sometime they require to trust them with your financial data, which I am not a huge fan of. YNAB Unlinked **does not store any data outside your own computer**. 
 
+## Installation
+
+### Pre-requisites
+At the moment the tool is not yet published so the best way to use is is getting the repo and running it. For this reason you need to have a Python installation with [Hatch](https://hatch.pypa.io/) working.
+
+If you have Hatch installed, then just clone the repo and from the root of the repo run
+
+```bash
+hatch run yul --help
+```
+
 ## How does it work?
 
 > [!WARNING]
@@ -11,16 +22,8 @@ Other tools allowing doing this but sometime they require to trust them with you
 YNAB Unlinked is a CLI tool that reads an input file containing transactions from a given entity and loads them into YNAB. As simple as running
 
 ```bash
-yul load <myentity> <path/to/file>
+hatch run yul load <myentity> <path/to/file>
 ```
-
-You can execute
-
-```bash
-yul --help
-```
-
-to get help for every command available.
 
 It leverages the [YNAB API](https://api.ynab.com/) to import transactions from any file format from any entity.
 
