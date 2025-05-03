@@ -1,18 +1,12 @@
 # YNAB Unlinked
-YNAB Unlinked is a tool that allows YNAB users to publish transactions to their YNAB accounts from extracts of entities that are not supported by YNAB. While YNAB allows to [import transactions from CSV files](https://support.ynab.com/en_us/file-based-import-a-guide-Bkj4Sszyo), many entities around the world do not export transactions in CSV format.
 
-Other tools allowing doing this but sometime they require to trust them with your financial data, which I am not a huge fan of. YNAB Unlinked **does not store any data outside your own computer**. 
+YNAB Unlinked is a tool that allows YNAB users to publish transactions to their unlinked YNAB accounts from extracts of entities that are not supported by YNAB. While YNAB allows to [import transactions from CSV files](https://support.ynab.com/en_us/file-based-import-a-guide-Bkj4Sszyo), many entities around the world do not export transactions in CSV format.
+
+Other tools allowing doing this but sometime they require to trust them with your financial data, which I am not a huge fan of. YNAB Unlinked **does not store any data outside your own computer**.
 
 ## Installation
 
-### Pre-requisites
-At the moment the tool is not yet published so the best way to use is is getting the repo and running it. For this reason you need to have a Python installation with [Hatch](https://hatch.pypa.io/) working.
-
-If you have Hatch installed, then just clone the repo and from the root of the repo run
-
-```bash
-hatch run yul --help
-```
+Follow the steps on the [Installation and Setup](/Installation-and-Setup.md) page.
 
 ## How does it work?
 

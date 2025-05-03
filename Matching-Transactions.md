@@ -1,4 +1,5 @@
 # Matching Transactions
+
 When YNAB Unlinked reads the provided input file and tries to match transactions in the file with existing transactions in your YNAB account.
 
 The matching logic works as follows:
@@ -14,6 +15,7 @@ When confirming the transactions to be loaded, partial matches will be highlight
 If you accept the partially matched transactions, the existing trasactions in YNAB will be updated and marked as cleared.
 
 ## How are payee names matched?
+
 The payee name of a given transaction is compared with all payees in your YNAB account and assign a partial score on matching. This is done using the `partial_ratio` method of the [`rapidfuzz` python library](https://github.com/rapidfuzz/RapidFuzz).
 
 The partial raio finds the optimal alignment of the shorter payee name and the longest one and provides a score based on this alignment. The partial score is used because in statements is common to find extra information added to the transaction payee by the entity. For example, for a payment done to _Merchant_, the entity could provide a payee in the exported file that looks like _Credit Card Payment: Merchant_.

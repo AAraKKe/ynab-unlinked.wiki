@@ -3,6 +3,7 @@
 YNAB Unlinked has been built to allow new Entities to be added by anyone that needs them. This means that, while it has the pontential to support any entity you need, support is limited to those that are supported at the moment.
 
 To add support for a new Entity we just need:
+
 - To create the new entity object
 - To define its load command
 
@@ -39,8 +40,7 @@ class YnabUnlinkedContext[T]:
 - `reconcile`: whether the user wants to reconcile the transactions
 - `extras`: this is wehre any extra information from the command of this entity can be store. The type is `T` defined when created so it can be properly typed on the parse command to be used apropriately.
 
-
-Lets imagine I want to create an entity for `MyOldBank`, the entity class would live in `src/ynab_unlinked/entities/oldbank`. The name of the package will be used to name the command through which this entity is exposed. This old bank only processes mortgages payments and the date is always going to be the same, provided by the user.
+Lets imagine I want to create an entity for `MyOldBank`, the entity class would live in `src/ynab_unlinked/entities/oldbank`. The name of the package will be used to name the command through which this entity is exposed. This old bank only processes mortgages payments and the date is always going to be the same, provided by the user. This is a very simple entity, but works fine as an example.
 
 My entity class can look like:
 
@@ -74,12 +74,11 @@ class MyOldBank:
         return "Old Bank"
 ```
 
-
 ## The entity command
 
 Having the class representing your entity is the first step to be able to load information into YNAB. The next one is exposing it through the entity command. The command is a function that will be loaded as a [Typer](https://typer.tiangolo.com/) command. This means the arguments should be decorated accordingly for any option you want to expose through the command.
 
-The `context`, `input_file`, `show` and `reconcile` command must always be provided. We will provide another one, `date` that contains the date to be used when parsing the transactions.
+The `context` and `input_file` arguments must always be provided. The context is needed to process transactions (as we will see below) and the input file is needed to read transactions from. We will provide another one, `date` that contains the date to be used when parsing the transactions.
 
 Lets create the command now
 
@@ -103,23 +102,13 @@ def command(
         Path,
         typer.Argument(exists=True, file_okay=True, dir_okay=False, readable=True),
     ],
-    show: Annotated[
-        bool,
-        typer.Option(
-            "-s",
-            "--show",
-            help="Just show the transactions available in the input file.",
-        ),
-    ] = False,
-    reconcile: Annotated[
-        bool, typer.Option("-r", "--reconcile", help="Reconcile cleared transactions")
-    ] = False,
     date: Annotated[
         dt.datetime,
         typer.Option(
             "-d",
             "--date",
             help="The date these mortgage payments refer to",
+            required=True,
         ),
     ] = dt.datetime.now(),
 ):
@@ -128,8 +117,6 @@ def command(
     # Get the object from the typer context needed to attach the date to it
     ctx: YnabUnlinkedContext = context.obj
 
-    ctx.show = show
-    ctx.reconcile = reconcile
     ctx.extras = OldBankContext(date=date)
 
     # This method call kick-starts the processing
@@ -161,9 +148,6 @@ hatch run yul load oldbank --help
 │ *    input_file      FILE  [default: None] [required]                                              │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Options ──────────────────────────────────────────────────────────────────────────────────────────╮
-│ --show       -s                                             Just show the transactions available   │
-│                                                             in the input file.                     │
-│ --reconcile  -r                                             Reconcile cleared transactions         │
 │ --date       -d      [%Y-%m-%d|%Y-%m-%dT%H:%M:%S|%Y-%m-%d   The date these mortgage payments refer │
 │                      %H:%M:%S]                              to                                     │
 │                                                             [default: 2025-05-02 17:54:01.275438]  │
