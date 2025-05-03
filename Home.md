@@ -6,7 +6,7 @@ Other tools allowing doing this but sometime they require to trust them with you
 
 ## Installation
 
-Follow the steps on the [Installation and Setup](Installation-and-Setup.md) page.
+Follow the steps on the [Installation and Setup](Installation-and-Setup) page.
 
 ## How does it work?
 
@@ -21,4 +21,4 @@ hatch run yul load <myentity> <path/to/file>
 
 It leverages the [YNAB API](https://api.ynab.com/) to import transactions from any file format from any entity.
 
-YNAB Unlinked will read the file and extract the transactions in it, matching them with the ones present in the account you want to import them to. Read more about how transactions are matched in the [Matching Transaction page](Matching-Transactions.md).
+YNAB Unlinked will read the file and extract the transactions in it, matching them with the ones present in the account you want to import them to. Read more about how transactions are matched in the [Matching Transaction page](Matching-Transactions).
